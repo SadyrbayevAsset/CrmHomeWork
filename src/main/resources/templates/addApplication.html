@@ -1,0 +1,32 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="layout/main.html">
+<div class="container" layout:fragment="addApplicationFragment">
+    <div class="row">
+        <form th:action="@{'/crm/add-application'}" method="post">
+            <div class="form-group">
+                <label class="form-label">ФИО:</label>
+                <input type="text" class="form-control" name="userName" placeholder="ФИО:">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Курс:</label>
+                <select class="form-select form-select-sm" name="courseId">
+                    <option value="" disabled selected>Выберите курс</option>
+                    <option th:each="course : ${courses}"
+                            th:value="${course.getId()}"
+                            th:text="${course.getName()}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Телефон:</label>
+                <input type="text" class="form-control" name="phone" placeholder="+7(7__)_______">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Комментарий:</label>
+                <input type="text" class="form-control" name="commentary" placeholder="Комментарий">
+            </div>
+            <div class="form-group">
+                <button class="btn btn-info">Добавить заявку</button>
+            </div>
+        </form>
+    </div>
+</div>
+</html>

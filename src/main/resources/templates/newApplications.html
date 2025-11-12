@@ -1,0 +1,18 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="layout/main.html">
+<div layout:fragment="newAppFragment">
+    <div class="row">
+        <div class="col-md-6" th:each="app:${newApplications}">
+            <div class="card">
+                <h5 class="card-title">
+                    <span th:if="${!app.isHandled()}" th:style="'color: red;'">*(Новая) </span>
+                    <span th:text="'Заявка от ' + ${app.getUserName()}"></span>
+                </h5>
+                <h7 class="card-text" th:text="${app.getCourse().getName()}"></h7>
+                <h7 class="card-text" th:text="${app.getCommentary()}"></h7>
+                <h7 class="card-text" th:text="'Тел: ' + ${app.getPhone()}"></h7>
+                <p><a class="link-opacity-10-hover" th:href ="@{'/crm/details?id='+${app.getId()}}">Подробнее</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

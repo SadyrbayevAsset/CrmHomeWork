@@ -1,0 +1,40 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+<div class="container" layout:fragment="detailsFragment">
+    <div class="row">
+        <form th:action="@{'/crm/processed-application'}" method="post">
+            <div class="form-group">
+                <span th:classappend="${applicationRequest.isHandled()} ? 'text-success' : 'text-danger'"
+                      th:text="${applicationRequest.isHandled()} ? 'Обработанная заявка' : '*** Новая необработанная заявка ***'">
+                </span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">ФИО:</label>
+                <input type="text" class="form-control" name="userName" th:value="${applicationRequest.getUserName()}" readonly>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Курс:</label>
+                <input type="text" class="form-control" name="courseName" th:value="${applicationRequest.getCourse().getName()}" readonly>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Телефон:</label>
+                <input type="text" class="form-control" name="phone" th:value="${applicationRequest.getPhone()}" readonly>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Комментарий:</label>
+                <input type="text" class="form-control" name="commentary" th:value="${applicationRequest.getCommentary()}" readonly>
+            </div>
+            <div class="form-group" th:unless="${applicationRequest.isHandled()}">
+                <input type="hidden" name="id" th:value="${applicationRequest.getId()}">
+                <button class="btn btn-info">Обработать заявку</button>
+            </div>
+        </form>
+    </div>
+    <div class="row">
+        <form th:action="@{'/crm/delete-application'}" method="post">
+            <input type="hidden" th:value = "${applicationRequest.getId()}" name="id">
+            <button class="btn btn-danger">Удалить заявку</button>
+        </form>
+    </div>
+</div>
+</html>
